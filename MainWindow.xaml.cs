@@ -5,6 +5,8 @@
 // This is about inheritance and exception handling and collections.
 // "fulfilling a new set of requirements emphasizing use of collec ons (e.g. Lists), inheritance, and excep on handling. This is mostly re-organizing code using new ideas rather than adding a lot of new func onality."
 
+// Several hours later, this has turned into like... "Auntie Amy's Deranged House Rules" kind of game night challenge tracker for couch co-op playing families.
+// ** untested on any real children
 using System.Data;
 using System.Drawing;
 using System.Text;
@@ -35,22 +37,20 @@ namespace Assignment3
         private readonly DispatcherTimer timer = new DispatcherTimer();
         private readonly List<string> actions = new List<string>
         {
-            "If the Leafs give up the first goal",
-            "If the Leafs take a penalty",
-            "If the Leafs score on the power play",
-            "If the Leafs blow a 2 goal lead",
-            "If the Leafs blow a 3 goal lead",
-            "If the Leafs win in overtime"
+            "You took back a move after realizing it was a bad one... ",
+            "You challenged the rules of a game... ",
+            "You start thinking about losing (everyone can tell)... ",
+            "You took an unnecessarily long turn.... ",
+            "Phone crimes committed... "
         };
         private readonly List<string> consequences = new List<string>
         {
-            "say 'this is our year' with a straight face",
-            "wear your Leafs jersey inside out on the Go Train back to Oshawa",
-            "do jumping jacks during the American National Anthem",
-            "text a habs fan 'I still belief'",
-            "you are now the goal horn. sing us the song of your people",
-            "you must become a true believer in the power of the amulet.",
-            "write a letter of apology to Mats Sundin"
+            "do a forward roll onto upper back WITHOUT the top of head touching the ground. (Or, describe yourself in the third person doing the frontroll... in a british accent.)",
+            "do a crab walk around the living room. Bonus points for style. (Or, sing the crab people song. I'm willing to bet that there is very little overlap in the venn diagram between [people who still have the knees to do a crab person walk] & [people who know the crab people song].)",
+            "explain to an adult (without looking it up) what THE MINISTRY OF SILLY WALKS means to you. Explainations can be delivered with words, songs, or interpretive dance. Be free. (Or, listen to an adult explain it to you. Hey, this is a consequence after all!)",
+            "You are now a lightning bolt... but remember... Lightning never strikes twice!!",
+            "Ask your favourite AI assistant for a succinct retelling of Kafka's The Metamorphosis in the form of a teletubbies episode. Put the answer on speaker without pre-reading it."
+            
         };
 
         public Challenges()

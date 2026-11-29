@@ -8,7 +8,7 @@ namespace Assignment3
     // Because Rule is an abstract class, the objects get created through its child class (DefaultRule)
     public abstract class Rule
     {
-        // Properties
+        // Properties that comprise a Rule
 
         // Seconds left
         public int TimeRemaining { get; set; }
@@ -25,23 +25,26 @@ namespace Assignment3
         // 'Protected' allows the child class DefaultRule to call the abstract constructor
         protected Rule(int seconds, string action, string consequence)
         {
-            // Error handling for each property - because I feel like matching each message to each property is thorough and considerate for the user's experience.
+            // Error handling for each property - Because it's my preferred UX right meow, and also because a child class allows users to input their own property valies. Those will need validation.
 
             // Property 1: Time
+            // A starting duration must be positive. A countdown reaching zero later is normal.
             if (seconds <= 0)
             {
                 throw new InvalidRuleException("Time must be greater than zero.");
             }
 
             // Property 2: Action
+            // If I were a fancy wizard I'd hold them to a style standard of some kind here. 
 
             if (string.IsNullOrWhiteSpace(action))
             {
                 throw new InvalidRuleException("Enter an action.");
             }
 
-
             // Property 3: Consequences
+            // TODO: Make it so that if user enters nothing, it takes from the default list.
+            // It would also be nice if any user added consequences were appended to their lists for reuse.
 
             if (string.IsNullOrWhiteSpace(consequence))
             {

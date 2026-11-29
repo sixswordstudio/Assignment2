@@ -1,4 +1,9 @@
-﻿using System;
+﻿// Assignment 3 - COSC 2100
+// Amy Park
+// Nov 28th 2026
+// This class inherits from Rule the same way that DefaultRule does, but the way the parameter values are passed in is different. In this class, the values are user-input through the added CreateRuleInputWindow.xaml and cs. 
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 

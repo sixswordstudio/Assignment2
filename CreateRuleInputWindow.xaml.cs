@@ -1,4 +1,9 @@
-﻿using System;
+﻿// Assignment 3 - COSC 2100
+// Amy Park
+// Nov 28th 2026
+// This class file supports the user-inputtable rule window.
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -23,8 +28,10 @@ namespace Assignment3
         }
 
         // Holds the finished rule for the main window to collect.
+        // I need to review the exact syntax specifics of ? and "private set", but for now I am leaving it in because it's within my thin margin of slop tolerance. 
         public Rule? CreatedRule { get; private set; }
 
+        // The event handler for submit button
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -34,10 +41,15 @@ namespace Assignment3
                     throw new InvalidRuleException("Enter a whole number for time.");
                 }
 
+                // Takes the Text from the form control with xname ActionInput
                 string action = ActionInput.Text;
+                // Takes the Text from the form control with xname ConsequenceInput
                 string consequence = ConsequenceInput.Text;
 
                 CreatedRule = new CreateRule(time, action, consequence);
+
+                // lol great job, we created the rule then ended the program as if the user doesn't need to know about it.
+
 
                 // Closes the popup and reports successful submission.
                 DialogResult = true;

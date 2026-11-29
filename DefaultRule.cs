@@ -1,4 +1,9 @@
-﻿using System;
+﻿// Assignment 3 - COSC 2100
+// Amy Park
+// Nov 28th 2026
+// This class is given validated values from its parent Rule, assembles them as an object (empty curly brackets lines 22/23 here), and constructs an object from it using required parameters from randomized list passed in from MainWindow event handler RollRule_Click. 
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 

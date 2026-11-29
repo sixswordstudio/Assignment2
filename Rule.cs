@@ -1,4 +1,9 @@
-﻿using System;
+﻿// Assignment 3 - COSC 2100
+// Amy Park
+// Nov 28th 2026
+// This is the parent class for CreateRule and DefaultRule.
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 

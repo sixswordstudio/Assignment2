@@ -24,10 +24,23 @@ namespace Assignment3
             {
                 throw new InvalidRuleException("Time must be greater than zero.");
             }
-            
+
             // Property 2: Action
 
+            if (string.IsNullOrWhiteSpace(action))
+            {
+                throw new InvalidRuleException("Enter an action.");
+            }
+
+
             // Property 3: Consequences
+
+            if (string.IsNullOrWhiteSpace(consequence))
+            {
+                throw new InvalidRuleException("Enter a consequence.");
+            }
+
+
         }
 
     }

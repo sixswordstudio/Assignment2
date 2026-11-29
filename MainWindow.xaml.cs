@@ -85,6 +85,24 @@ namespace Assignment3
             }
         }
 
+        // Runs when the Create button is clicked
+        private void Create_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                int time = 
+
+                string action = 
+
+                string consequence = 
+            }
+            catch (InvalidRuleException ex)
+            {
+
+                MessageBox.Show(ex.Message);
+            }
+        }
+
     }
 }
 

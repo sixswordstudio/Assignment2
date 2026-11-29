@@ -2,7 +2,7 @@
 using System.Data;
 using System.Windows;
 
-namespace Assignment2
+namespace Assignment3
 {
     /// <summary>
     /// Interaction logic for App.xaml

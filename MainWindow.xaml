@@ -29,12 +29,14 @@
         <StackPanel>
             <Button Grid.Row="0" Grid.Column="0"
                     Content="_Roll"
+                    Click="RollRule_Click"
                     MinWidth="100"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center"
                     Margin="10"/>
             <Button Grid.Row="0" Grid.Column="1"
                     Content="_Create"
+                    Click="CreateRule_Click"
                     MinWidth="100"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center"
@@ -43,8 +45,8 @@
         <StackPanel Grid.Row="0" Grid.Column="1">
             <TextBlock x:Name="RulesTextBlock"
                       Grid.Row="0" Grid.Column="1"
-                      Text="Press 'roll' to start new challenges, 'create' to add your own!"
-                      FontSize="18"
+                      Text="Click 'roll' to spin up a challenge, or 'create' to add your own!"
+                      FontSize="15"
                       Margin="10"
                       TextWrapping="Wrap"/>
             <TextBlock x:Name="SummaryTextBlock"

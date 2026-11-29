@@ -34,7 +34,6 @@ namespace Assignment3
 
         // holds the challenges created as rule objects
         private readonly List<Rule> rules = new List<Rule>();
-        private readonly DispatcherTimer timer = new DispatcherTimer();
         private readonly List<string> actions = new List<string>
         {
             "You took back a move after realizing it was a bad one... ",
@@ -57,6 +56,33 @@ namespace Assignment3
         {
             InitializeComponent();
 
+        }
+
+        // Runs when the Roll button is clicked.
+        private void Roll_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                // Spin up an int variable called time,
+                // assign it to the value of:
+                // Selected random time from the list of times
+                // (repeat for action and consequences)
+                int time = times[random.Next(times.Count)];
+                string action = actions[random.Next(actions.Count)];
+                string consequence = consequences[random.Next(consequences.Count)];
+
+                // Create one rule.
+                DefaultRule rule = new DefaultRule(time, action, consequence);
+
+                // Store that rule in the list.
+                rules.Add(rule);
+            }
+            catch (InvalidRuleException ex)
+
+            {
+                // Message handling is inherited from the base class Exception :D 
+                MessageBox.Show(ex.Message);
+            }
         }
 
     }

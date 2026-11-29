@@ -9,9 +9,17 @@ namespace Assignment3
     public abstract class Rule
     {
         // Properties
+
+        // Seconds left
         public int TimeRemaining { get; set; }
+
+        // The triggering condition
         public string Action { get; }
+        
+        // What the player has to do
         public string Consequence { get; }
+
+        // Whether the rule is paused or not (default false)
         public bool IsDisabled { get; set; }
 
         // 'Protected' allows the child class DefaultRule to call the abstract constructor

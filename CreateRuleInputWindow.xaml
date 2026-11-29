@@ -4,7 +4,8 @@
         Title="Create a Rule"
         SizeToContent="WidthAndHeight"
         ResizeMode="NoResize"
-        WindowStartupLocation="CenterOwner">
+        WindowStartupLocation="CenterOwner"
+        Loaded="Window_Loaded">
 
     <StackPanel Margin="20" Width="320">
 
@@ -33,7 +34,9 @@
 
         <Button Content="_Submit" 
                 Click="Submit_Click"
+                IsDefault="True"
                 Margin="10,24,10,12"/>
+        
         <Button Content="_Cancel" 
                 IsCancel="True"
                 Margin="10,4,10,12"/>

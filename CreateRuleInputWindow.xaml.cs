@@ -27,6 +27,12 @@ namespace Assignment3
             InitializeComponent();
         }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            TimeInput.Focus();
+            TimeInput.SelectAll();
+        }
+
         // Holds the finished rule for the main window to collect.
         // I need to review the exact syntax specifics of ? and "private set", but for now I am leaving it in because it's within my thin margin of slop tolerance. 
         public Rule? CreatedRule { get; private set; }
@@ -47,9 +53,6 @@ namespace Assignment3
                 string consequence = ConsequenceInput.Text;
 
                 CreatedRule = new CreateRule(time, action, consequence);
-
-                // lol great job, we created the rule then ended the program as if the user doesn't need to know about it.
-
 
                 // Closes the popup and reports successful submission.
                 DialogResult = true;

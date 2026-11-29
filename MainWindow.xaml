@@ -3,7 +3,7 @@
     Author: Amy Park 
     Date: 2026-Nov-28  
     Purpose: This is the main window of the Challenge Tracker application. It serves as the primary interface for users to interact with the application, allowing them to view and manage their challenges. The window is designed to be user-friendly and visually appealing, providing a seamless experience for tracking progress and achievements.
-    Assignment: Assignment 2 - Challenge Tracker Application 
+    Assignment: Assignment 3 - Challenge Tracker Application R-R-REMIX... inheritence edition.
     -->
 <!--#endregion-->
 <Window x:Class="Assignment3.Challenges"
@@ -21,7 +21,6 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -51,7 +50,7 @@
             <TextBlock x:Name="SummaryTextBlock"
                       Grid.Row="0" Grid.Column="1"
                       Text="Completed:"
-                      FontSize="25"
+                      FontSize="15"
                       Margin="10"
                       TextWrapping="Wrap"/>        
         </StackPanel>

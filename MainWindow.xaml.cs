@@ -25,7 +25,12 @@ namespace Assignment3
     public partial class Challenges : Window
     {
         private readonly Random random = new Random();
+
+        // `times` contains available durations. Each rule receives one number from this list. 
+        // When the window creates a rule, it passes one of these values into the constructor to represent time remaining to complete the challenge.
         private readonly List<int> times = new List<int> { 5, 10, 15 };
+
+        // holds the challenges created as rule objects
         private readonly List<Rule> rules = new List<Rule>();
         private readonly DispatcherTimer timer = new DispatcherTimer();
         private readonly List<string> actions = new List<string>
@@ -51,7 +56,6 @@ namespace Assignment3
         public Challenges()
         {
             InitializeComponent();
-
 
         }
 

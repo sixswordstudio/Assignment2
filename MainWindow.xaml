@@ -31,7 +31,7 @@
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
         
-        <StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
             
             <Button Grid.Row="0" Grid.Column="0"
                     Content="_Roll"

@@ -120,6 +120,15 @@ namespace Assignment3
                 LiveChallenges.Items.Add(rule);
             }
         }
+
+        // A DispatcherTimer is a WPF timer that raises a Tick event at a configured interval.
+        // creates a timer object and stores a reference to it in a field named timer.
+        private readonly DispatcherTimer timer = new DispatcherTimer();
+
+        // Counts rules whose countdown has finished.
+        private int completedRules = 0;
+
+
     }
 }
 

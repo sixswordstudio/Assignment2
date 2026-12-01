@@ -5,6 +5,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Formats.Asn1;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -53,15 +55,17 @@ namespace Assignment3
                 string consequence = ConsequenceInput.Text;
 
                 CreatedRule = new CreateRule(time, action, consequence);
-
                 // Closes the popup and reports successful submission.
                 DialogResult = true;
+                Close();
             }
             catch (InvalidRuleException ex)
             {
                 MessageBox.Show(ex.Message);
             }
+
         }
+
 
         // Handle the event of an input field getting keyboard focus
         private void Input_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)

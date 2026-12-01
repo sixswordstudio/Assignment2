@@ -55,7 +55,10 @@ namespace Assignment3
         public Challenges()
         {
             InitializeComponent();
+
         }
+
+
 
         // Runs when the Roll button is clicked.
         private void RollRule_Click(object sender, RoutedEventArgs e)
@@ -73,7 +76,7 @@ namespace Assignment3
                 // Create one rule.
                 DefaultRule rule = new DefaultRule(time, action, consequence);
 
-                // Store that rule in the list.
+                // Store that rule in the rules list.
                 rules.Add(rule);
             }
             catch (InvalidRuleException ex)
@@ -87,11 +90,34 @@ namespace Assignment3
         // Runs when the Create button is clicked
         private void CreateRule_Click(object sender, RoutedEventArgs e)
         {
+            // Creates the popup window for user input , sets the main window as the owner, and shows the dialog. 
             CreateRuleInputWindow inputWindow = new CreateRuleInputWindow();
             inputWindow.Owner = this;
             inputWindow.ShowDialog();
+
+            // Continues here after the dialog closes.
+            // True means Submit successfully created a Rule.
+            {
+                // If the user submitted a rule, add it to the list of rules.
+                if (inputWindow.DialogResult == true && inputWindow.CreatedRule != null)
+                {
+                    rules.Add(inputWindow.CreatedRule);
+                    RefreshRules();
+                }
+
+            }
         }
 
+        // Rebuild the visible list from the stored rule objects.
+        private void RefreshRules()
+        {
+            LiveChallenges.Items.Clear();
+
+            foreach (Rule rule in rules)
+            {
+                LiveChallenges.Items.Add(rule);
+            }
+        }
     }
 }
 

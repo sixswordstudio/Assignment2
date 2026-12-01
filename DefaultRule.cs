@@ -21,5 +21,6 @@ namespace Assignment3
             : base(seconds, action, consequence) // If I omit : base(...), code attempts to call the parent constructor with zero arguments: Rule(). Since mine requires three arguments, that produces a compilation error.
         { 
         }
+
     }
 }

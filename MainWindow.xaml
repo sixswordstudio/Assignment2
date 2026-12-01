@@ -63,5 +63,15 @@
                       Margin="10"
                       TextWrapping="Wrap"/>        
         </StackPanel>
+        
+        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+            
+            <ListBox x:Name="LiveChallenges"
+                     Margin="10"
+                     FontSize="15"
+                     Height="200"
+                     />
+            
+        </StackPanel>
     </Grid>
 </Window>

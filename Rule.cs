@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
 namespace Assignment3
@@ -30,7 +31,7 @@ namespace Assignment3
         // 'Protected' allows the child class DefaultRule to call the abstract constructor
         protected Rule(int seconds, string action, string consequence)
         {
-            // Error handling for each property - Because it's my preferred UX right meow, and also because a child class allows users to input their own property valies. Those will need validation.
+            // Error handling for each property - Because meow, and also because a child class allows users to input their own property values. Those will need validation.
 
             // Property 1: Time
             // A starting duration must be positive. A countdown reaching zero later is normal.
@@ -67,5 +68,13 @@ namespace Assignment3
 
         }
 
+        // I chose to override the ToString() method because it is made possible by the fact that this Rule class is abstract, so I might as well use that to my advantage.
+        // I can use this method to display the rule in a readable format in the main window's listbox.
+        // Putting the string in the parent class allows me to avoid repeating the same code in both child classes (DefaultRule and CreateRule). That's inheritance.
+        // it's also fun to make something do something that it doesn't normally do, like teaching a cat to bark. By default, the ToString() method returns the name of the class only, but when I override that I can choose to keep + extend that functionality, or replace it altogether. This is pretty cool imo! 
+        public override string ToString()
+        {
+            return $"{TimeRemaining}s: {Action}{Consequence}";
+        }
     }
 }

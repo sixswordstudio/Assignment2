@@ -47,7 +47,7 @@ namespace Assignment3
             "do a forward roll onto upper back WITHOUT the top of head touching the ground. (Or, describe yourself in the third person doing the frontroll... in a british accent.)",
             "do a crab walk around the living room. Bonus points for style. (Or, sing the crab people song. I'm willing to bet that there is very little overlap in the venn diagram between [people who still have the knees to do a crab person walk] & [people who know the crab people song].)",
             "explain to an adult (without looking it up) what THE MINISTRY OF SILLY WALKS means to you. Explainations can be delivered with words, songs, or interpretive dance. Be free. (Or, listen to an adult explain it to you. Hey, this is a consequence after all!)",
-            "You are now a lightning bolt... but remember... Lightning never strikes twice!!",
+            "You are now a lightning bolt... but remember... Lightning never strikes twice!!", // yes, this is a consequence, no, i will not be elaborating :) 
             "Ask your favourite AI assistant for a succinct retelling of Kafka's The Metamorphosis in the form of a teletubbies episode. Put the answer on speaker without pre-reading it."
             
         };
@@ -55,7 +55,6 @@ namespace Assignment3
         public Challenges()
         {
             InitializeComponent();
-
         }
 
         // Runs when the Roll button is clicked.
@@ -80,7 +79,7 @@ namespace Assignment3
             catch (InvalidRuleException ex)
 
             {
-                // Message handling is inherited from the base class Exception :D 
+                // Message handling is inherited from the base class, Exception :D 
                 MessageBox.Show(ex.Message);
             }
         }

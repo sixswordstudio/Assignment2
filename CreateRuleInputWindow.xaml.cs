@@ -26,7 +26,7 @@ namespace Assignment3
         {
             InitializeComponent();
         }
-
+        // Once the window has loaded, place focus on the element with xname TimeInput.
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             TimeInput.Focus();
@@ -37,7 +37,7 @@ namespace Assignment3
         // I need to review the exact syntax specifics of ? and "private set", but for now I am leaving it in because it's within my thin margin of slop tolerance. 
         public Rule? CreatedRule { get; private set; }
 
-        // The event handler for submit button
+        // The event handler for submit button.
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -63,5 +63,14 @@ namespace Assignment3
             }
         }
 
+        // Handle the event of an input field getting keyboard focus
+        private void Input_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            if (sender is TextBox input)
+            {
+                // Select all the contents by default so the default text may be replaced.
+                input.SelectAll();
+            }
+        }
     }
 }

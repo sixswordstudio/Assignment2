@@ -14,7 +14,8 @@
                  Margin="4,4,10,12"
                  Text="10"
                  FontStyle="Italic"
-                 Foreground="#808080"/>
+                 Foreground="#808080"
+                 GotKeyboardFocus="Input_GotKeyboardFocus"/>
 
         <Label Content="Action"/>
         <TextBox x:Name="ActionInput" 
@@ -22,6 +23,7 @@
                  Text="If this happens..."
                  FontStyle="Italic"
                  Foreground="#808080"
+                 GotKeyboardFocus="Input_GotKeyboardFocus"
                  />
 
         <Label Content="Consequence"/>
@@ -30,12 +32,14 @@
                  Text="You must do this"
                  FontStyle="Italic"
                  Foreground="#808080"
+                 GotKeyboardFocus="Input_GotKeyboardFocus"
                  />
 
         <Button Content="_Submit" 
                 Click="Submit_Click"
                 IsDefault="True"
-                Margin="10,24,10,12"/>
+                Margin="10,24,10,12"
+                />
         
         <Button Content="_Cancel" 
                 IsCancel="True"

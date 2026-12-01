@@ -13,7 +13,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Assignment3"
         mc:Ignorable="d"
-        Title="Challenge Tracker 2" Height="450" Width="800" 
+        Title="Challenge Tracker 2" Height="1000" MinWidth="900" 
         WindowStartupLocation="CenterScreen"
         Background="#211A29"
         Foreground="#F5EBDD"
@@ -31,24 +31,33 @@
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
         
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
             
             <Button Grid.Row="0" Grid.Column="0"
                     Content="_Roll"
                     Click="RollRule_Click"
-                    MinWidth="100"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center"
-                    Margin="10"/>
-            
+                    Margin="10"
+                    ToolTip="Roll a new challenge"
+                    TabIndex="0"/>
+
             <Button Grid.Row="0" Grid.Column="1"
                     Content="_Create"
                     Click="CreateRule_Click"
-                    MinWidth="100"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center"
-                    Margin="10"/>
-            
+                    Margin="10"
+                    ToolTip="Create a custom challenge"
+                    TabIndex="1"/>
+
+            <Button x:Name="PauseButton"
+                    Content="_Pause"
+                    Click="Pause_Click"
+                    Margin="10"
+                    ToolTip="Pause or resume the countdown"
+                    TabIndex="2"/>
+
         </StackPanel>
         
         <StackPanel Grid.Row="0" Grid.Column="1">
@@ -80,16 +89,26 @@
                      Margin="10"
                      FontSize="15"
                      MinHeight="20"
-                     ScrollViewer.VerticalScrollBarVisibility="Auto"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     HorizontalContentAlignment="Stretch"
+                     HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="LiveChallenges_SelectionChanged"
                     >
-                <ListBox.ItemTemplate>
+                <ListBox.ItemTemplate> <!--This allows me to target individual properties for styling-->
                     <DataTemplate>
-                        <!-- Kind of cool how this works. The ListBox is bound to a list of Rule objects, and the TextBlock displays the string representation of each Rule object. When Binding finds no property specified by the user, it defaults to the ToString() method which I have overridden to display the rule details.-->
-                        <TextBlock Text="{Binding}"
-                       TextWrapping="Wrap"
-                       Margin="4"/>
+                        <StackPanel Margin="4">
+                            <TextBlock Text="{Binding TimeRemaining, StringFormat={}{0}s}"
+                               FontSize="26"
+                               FontWeight="SemiBold"
+                               Foreground="#D8F36A"
+                               Margin="0,0,0,6"/>
+
+                            <TextBlock Text="{Binding Action}"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"/>
+
+                            <TextBlock Text="{Binding Consequence}"
+                               TextWrapping="Wrap"
+                               Margin="0,4,0,10"/>
+                        </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

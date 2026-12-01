@@ -146,6 +146,21 @@ namespace Assignment3
             }
         }
 
+        // Pauses or resumes the countdown without changing the rules.
+        private void Pause_Click(object sender, RoutedEventArgs e)
+        {
+            if (timer.IsEnabled)
+            {
+                timer.Stop();
+                PauseButton.Content = "Res_ume";
+            }
+            else
+            {
+                timer.Start();
+                PauseButton.Content = "_Pause";
+            }
+        }
+
         // Rebuild the visible list from the stored rule objects.
         private void RefreshRules()
         {
@@ -198,7 +213,6 @@ namespace Assignment3
 
         // Counts rules whose countdown has finished.
         private int completedRules = 0;
-
 
     }
 }

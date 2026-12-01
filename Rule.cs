@@ -68,13 +68,13 @@ namespace Assignment3
 
         }
 
-        // I chose to override the ToString() method because it is made possible by the fact that this Rule class is abstract, so I might as well use that to my advantage.
-        // I can use this method to display the rule in a readable format in the main window's listbox.
-        // Putting the string in the parent class allows me to avoid repeating the same code in both child classes (DefaultRule and CreateRule). That's inheritance.
-        // it's also fun to make something do something that it doesn't normally do, like teaching a cat to bark. By default, the ToString() method returns the name of the class only, but when I override that I can choose to keep + extend that functionality, or replace it altogether. This is pretty cool imo! 
+        // ToString() is inherited from object. Overriding it lets me choose readable rule text
+        // instead of the default type name; Rule does not need to be abstract to do this.
+        // The main window's ListBox uses this text when displaying a rule object.
+        // Putting the override in Rule lets DefaultRule and CreateRule inherit the same format.
         public override string ToString()
         {
-            return $"{TimeRemaining}s: {Action}{Consequence}";
+            return $"{TimeRemaining}s: {Action} {Consequence}";
         }
     }
 }

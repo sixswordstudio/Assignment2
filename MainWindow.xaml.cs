@@ -58,8 +58,6 @@ namespace Assignment3
 
         }
 
-
-
         // Runs when the Roll button is clicked.
         private void RollRule_Click(object sender, RoutedEventArgs e)
         {
@@ -76,8 +74,10 @@ namespace Assignment3
                 // Create one rule.
                 DefaultRule rule = new DefaultRule(time, action, consequence);
 
-                // Store that rule in the rules list.
+                // Store that rule in the rules list then refresh the rules list.
                 rules.Add(rule);
+                RefreshRules();
+
             }
             catch (InvalidRuleException ex)
 
@@ -85,6 +85,8 @@ namespace Assignment3
                 // Message handling is inherited from the base class, Exception :D 
                 MessageBox.Show(ex.Message);
             }
+
+
         }
 
         // Runs when the Create button is clicked

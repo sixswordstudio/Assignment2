@@ -5,45 +5,66 @@
         SizeToContent="WidthAndHeight"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterOwner"
+        Background="#211A29"
+        Foreground="#F5EBDD"
+        FontFamily="Segoe UI"
+        FontSize="15"
         Loaded="Window_Loaded">
 
     <StackPanel Margin="20" Width="320">
 
-        <Label Content="Timer"/>
+        <Label Content="Timer" Foreground="#C0ADC9" FontWeight="SemiBold"/>
         <TextBox x:Name="TimeInput" 
+                 Background="#302638"
+                 Foreground="#F5EBDD"
+                 BorderBrush="#66516F"
+                 CaretBrush="#D8F36A"
+                 SelectionBrush="#D8F36A"
+                 Padding="8,6"
                  Margin="4,4,10,12"
                  Text="10"
-                 FontStyle="Italic"
-                 Foreground="#808080"
-                 GotKeyboardFocus="Input_GotKeyboardFocus"/>
+                 GotKeyboardFocus="Input_GotKeyboardFocus"
+                 ToolTip="Enter the timer value for the rule"/>
 
-        <Label Content="Action"/>
+        <Label Content="Action" Foreground="#C0ADC9" FontWeight="SemiBold"/>
         <TextBox x:Name="ActionInput" 
+                 Background="#302638"
+                 Foreground="#F5EBDD"
+                 BorderBrush="#66516F"
+                 CaretBrush="#D8F36A"
+                 SelectionBrush="#D8F36A"
+                 Padding="8,6"
                  Margin="4,4,10,12"
                  Text="If this happens..."
-                 FontStyle="Italic"
-                 Foreground="#808080"
                  GotKeyboardFocus="Input_GotKeyboardFocus"
+                    ToolTip="Enter the action for the rule"
                  />
 
-        <Label Content="Consequence"/>
+        <Label Content="Consequence" Foreground="#C0ADC9" FontWeight="SemiBold"/>
         <TextBox x:Name="ConsequenceInput"
+                 Background="#302638"
+                 Foreground="#F5EBDD"
+                 BorderBrush="#66516F"
+                 CaretBrush="#D8F36A"
+                 SelectionBrush="#D8F36A"
+                 Padding="8,6"
                  Margin="4,4,10,12"
                  Text="You must do this"
-                 FontStyle="Italic"
-                 Foreground="#808080"
                  GotKeyboardFocus="Input_GotKeyboardFocus"
+                 ToolTip="Enter the consequence for the rule"
                  />
-
-        <Button Content="_Submit" 
-                Click="Submit_Click"
-                IsDefault="True"
-                Margin="10,24,10,12"
-                />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Content="_Submit" 
+                    Click="Submit_Click"
+                    IsDefault="True"
+                    Margin="10,4,10,12"
+                    ToolTip="Submit the new rule"
+                    />
         
-        <Button Content="_Cancel" 
-                IsCancel="True"
-                Margin="10,4,10,12"/>
-
+            <Button Content="_Cancel" 
+                    IsCancel="True"
+                    Margin="10,4,10,12"
+                    ToolTip="Cancel and close the window"/>
+        </StackPanel>
     </StackPanel>
 </Window>

@@ -36,20 +36,49 @@ namespace Assignment3
         private readonly List<Rule> rules = new List<Rule>();
         private readonly List<string> actions = new List<string>
         {
-            "You took back a move after realizing it was a bad one... ",
-            "You challenged the rules of a game... ",
-            "You start thinking about losing (everyone can tell)... ",
-            "You took an unnecessarily long turn.... ",
-            "Phone crimes committed... "
+            "If Bella brushes her hair out of her face,",
+            "If Edward stares intensely across a room,",
+            "If Edward looks like he is holding his breath,",
+            "If Bella bites her lip,",
+            "If the camera lingers on a misty forest,",
+            "If someone comments on the weather in Forks,",
+            "If Charlie attempts an awkward parenting conversation,",
+            "If Bella insists she is fine when she clearly is not,",
+            "If Bella and Edward stare instead of finishing a conversation,",
+            "If Edward appears somewhere without warning,",
+            "If Bella investigates vampire lore,",
+            "If Edward warns Bella that he is dangerous,",
+            "If someone discusses the Cullen family's unusual diet,",
+            "If the Cullens make an entrance like it is a fashion show,",
+            "If Carlisle makes being a doctor look suspiciously effortless,",
+            "If Alice seems to know what will happen before everyone else,",
+            "If Jasper looks visibly uncomfortable,",
+            "If Rosalie looks deeply unimpressed,",
+            "If a baseball game becomes unnecessarily dramatic,",
+            "If sunlight makes Edward sparkle,"
         };
         private readonly List<string> consequences = new List<string>
         {
-            "do a forward roll onto upper back WITHOUT the top of head touching the ground. (Or, describe yourself in the third person doing the frontroll... in a british accent.)",
-            "do a crab walk around the living room. Bonus points for style. (Or, sing the crab people song. I'm willing to bet that there is very little overlap in the venn diagram between [people who still have the knees to do a crab person walk] & [people who know the crab people song].)",
-            "explain to an adult (without looking it up) what THE MINISTRY OF SILLY WALKS means to you. Explainations can be delivered with words, songs, or interpretive dance. Be free. (Or, listen to an adult explain it to you. Hey, this is a consequence after all!)",
-            "You are now a lightning bolt... but remember... Lightning never strikes twice!!", // yes, this is a consequence, no, i will not be elaborating :) 
-            "Ask your favourite AI assistant for a succinct retelling of Kafka's The Metamorphosis in the form of a teletubbies episode. Put the answer on speaker without pre-reading it."
-            
+            "take a small sip of your drink with your most mysterious expression.",
+            "take a small sip, then announce whether you are Team Edward or Team Jacob.",
+            "take a small sip as though your beverage is a closely guarded vampire secret.",
+            "take a small sip, then give the room a deeply meaningful stare.",
+            "take a small sip and review your drink like a very pretentious vampire.",
+            "raise your glass in a solemn toast to Charlie's patience.",
+            "raise your glass to the hardest-working blue filter in cinema.",
+            "invent a vampire name for your drink and introduce it formally.",
+            "hold your drink like a priceless family heirloom for the next scene.",
+            "deliver a dramatic toast to the emotional support forests of Forks.",
+            "take a small sip, then explain why your drink belongs on Team Alice.",
+            "take a small sip while maintaining the expression of an unimpressed Rosalie.",
+            "take a small sip, then describe the beverage using only weather metaphors.",
+            "propose a ridiculous signature mocktail for the Cullen family.",
+            "give your drink a tragic backstory in one sentence.",
+            "pose with your drink as though you are on a Twilight movie poster.",
+            "announce which character you would trust to choose the next movie-night snacks.",
+            "make a very serious vampire baseball commentary about someone reaching for a drink.",
+            "explain how you would hide your vampire identity at a family barbecue.",
+            "offer an Oscar-worthy toast to everyone surviving another intensely awkward conversation."
         };
 
         public Challenges()

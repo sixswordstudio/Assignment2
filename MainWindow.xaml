@@ -58,20 +58,23 @@
             
             <TextBlock x:Name="SummaryTextBlock"
                       Grid.Row="0" Grid.Column="1"
-                      Text="Completed:"
+                      Text="Completed: "
                       FontSize="15"
                       Margin="10"
                       TextWrapping="Wrap"/>        
         </StackPanel>
         
         <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
-            
+
             <ListBox x:Name="LiveChallenges"
                      Margin="10"
                      FontSize="15"
-                     Height="200"
-                     />
-            
+                     MinHeight="20"
+                     ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                    >
+                
+            </ListBox>
+
         </StackPanel>
     </Grid>
 </Window>

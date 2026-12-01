@@ -56,6 +56,13 @@ namespace Assignment3
         {
             InitializeComponent();
 
+            // Set the timer interval
+            timer.Interval = TimeSpan.FromSeconds(1);
+            timer.Tick += Timer_Tick; // Connects the timer’s event to the method
+            timer.Start(); // Starting the timer once means your buttons can continue simply adding rules.
+
+            // Refresh to show the initial count
+            RefreshRules();
         }
 
         // Runs when the Roll button is clicked.
@@ -119,6 +126,41 @@ namespace Assignment3
             {
                 LiveChallenges.Items.Add(rule);
             }
+
+            SummaryTextBlock.Text = $"Active: {rules.Count} | Completed: {completedRules}";
+        }
+
+        // Timers
+
+        // Advances only the first rule in the list.
+        private void Timer_Tick(object? sender, EventArgs e)
+        {
+            // An empty list has no first rule to count down.
+            if (rules.Count == 0)
+            {
+                return;
+            }
+
+            // Index zero is the first item in the list.
+            Rule currentRule = rules[0];
+
+            // A disabled first rule pauses the queue.
+            if (currentRule.IsDisabled)
+            {
+                return;
+            }
+
+            // Decrease the remaining time by 1 second on refresh. This is the countdown.
+            currentRule.TimeRemaining--;
+
+            // Remove the finished rule and record its completion.
+            if (currentRule.TimeRemaining <= 0)
+            {
+                rules.RemoveAt(0); // Clears the finished rule from the list. 
+                completedRules++; // Increase the count of completed rules by 1. This tracks completed challenges.
+            }
+
+            RefreshRules();
         }
 
         // A DispatcherTimer is a WPF timer that raises a Tick event at a configured interval.

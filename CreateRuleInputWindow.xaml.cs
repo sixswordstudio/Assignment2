@@ -3,19 +3,9 @@
 // Nov 28th 2026
 // This class file supports the user-inputtable rule window.
 
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Formats.Asn1;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace Assignment3
 {
@@ -27,6 +17,11 @@ namespace Assignment3
         public CreateRuleInputWindow()
         {
             InitializeComponent();
+
+            // Offer intensity levels 1-10 and start at 5.
+            List<int> intensityLevels = new List<int> { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+            IntensityInput.ItemsSource = intensityLevels;
+            IntensityInput.SelectedIndex = 4;
         }
         // Once the window has loaded, place focus on the element with xname TimeInput.
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -54,10 +49,15 @@ namespace Assignment3
                 // Takes the Text from the form control with xname ConsequenceInput
                 string consequence = ConsequenceInput.Text;
 
-                CreatedRule = new CreateRule(time, action, consequence);
-                // Closes the popup and reports successful submission.
+                // Pass the selected intensity straight into the custom rule.
+                if (IntensityInput.SelectedItem is not int intensity)
+                {
+                    throw new InvalidRuleException("Choose an intensity from 1 to 10.");
+                }
+
+                CreatedRule = new CreateRule(time, action, consequence, intensity);
+                // Reports successful submission and closes the popup.
                 DialogResult = true;
-                Close();
             }
             catch (InvalidRuleException ex)
             {

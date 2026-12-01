@@ -3,11 +3,6 @@
 // Nov 28th 2026
 // This is the parent class for CreateRule and DefaultRule.
 
-using System;
-using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-
 namespace Assignment3
 {
     // Abstract class that contains the properties that define all the rules that can be generated
@@ -27,6 +22,12 @@ namespace Assignment3
 
         // Whether the rule is paused or not (default false)
         public bool IsDisabled { get; set; }
+
+        // Default rules have no rating. CreateRule overrides this display text.
+        public virtual string IntensityText
+        {
+            get { return "Intensity: unrated"; }
+        }
 
         // 'Protected' allows the child class DefaultRule to call the abstract constructor
         protected Rule(int seconds, string action, string consequence)

@@ -33,8 +33,7 @@
         
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
             
-            <Button Grid.Row="0" Grid.Column="0"
-                    Content="_Roll"
+            <Button Content="_Roll"
                     Click="RollRule_Click"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center"
@@ -42,8 +41,7 @@
                     ToolTip="Roll a new challenge"
                     TabIndex="0"/>
 
-            <Button Grid.Row="0" Grid.Column="1"
-                    Content="_Create"
+            <Button Content="_Create"
                     Click="CreateRule_Click"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center"
@@ -63,7 +61,6 @@
         <StackPanel Grid.Row="0" Grid.Column="1">
             
             <TextBlock x:Name="RulesTextBlock"
-                      Grid.Row="0" Grid.Column="1"
                       Text="Click 'roll' to spin up a challenge, or 'create' to add your own!"
                       FontSize="16"
                       FontWeight="SemiBold"
@@ -71,7 +68,6 @@
                       TextWrapping="Wrap"/>
             
             <TextBlock x:Name="SummaryTextBlock"
-                      Grid.Row="0" Grid.Column="1"
                       Text="Completed: "
                       Foreground="#C0ADC9"
                       FontSize="15"
@@ -82,6 +78,7 @@
         <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
 
             <ListBox x:Name="LiveChallenges"
+                     ToolTip="View queued challenges and their remaining time in seconds"
                      Background="#302638"
                      Foreground="#F5EBDD"
                      BorderBrush="#66516F"
@@ -90,7 +87,7 @@
                      FontSize="15"
                      MinHeight="20"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="LiveChallenges_SelectionChanged"
+                     HorizontalContentAlignment="Stretch" d:ItemsSource="{d:SampleData ItemCount=5}"
                     >
                 <ListBox.ItemTemplate> <!--This allows me to target individual properties for styling-->
                     <DataTemplate>
@@ -100,6 +97,10 @@
                                FontWeight="SemiBold"
                                Foreground="#D8F36A"
                                Margin="0,0,0,6"/>
+
+                            <TextBlock Text="{Binding IntensityText}"
+                                       Foreground="#C0ADC9"
+                                       Margin="0,0,0,6"/>
 
                             <TextBlock Text="{Binding Action}"
                                FontWeight="SemiBold"

@@ -5,21 +5,8 @@
 // This is about inheritance and exception handling and collections.
 // "fulfilling a new set of requirements emphasizing use of collec ons (e.g. Lists), inheritance, and excep on handling. This is mostly re-organizing code using new ideas rather than adding a lot of new func onality."
 
-// Several hours later, this has turned into like... "Auntie Amy's Deranged House Rules" kind of game night challenge tracker for couch co-op playing families.
-// ** untested on any real children
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Timers;
+// "Auntie Amy's Deranged House Rules": a Twilight movie-night challenge tracker.
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using System.Windows.Threading;
 
 namespace Assignment3
@@ -135,14 +122,11 @@ namespace Assignment3
 
             // Continues here after the dialog closes.
             // True means Submit successfully created a Rule.
+            // If the user submitted a rule, add it to the list of rules.
+            if (inputWindow.DialogResult == true && inputWindow.CreatedRule != null)
             {
-                // If the user submitted a rule, add it to the list of rules.
-                if (inputWindow.DialogResult == true && inputWindow.CreatedRule != null)
-                {
-                    rules.Add(inputWindow.CreatedRule);
-                    RefreshRules();
-                }
-
+                rules.Add(inputWindow.CreatedRule);
+                RefreshRules();
             }
         }
 

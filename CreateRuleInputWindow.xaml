@@ -13,7 +13,8 @@
 
     <StackPanel Margin="20" Width="320">
 
-        <Label Content="Timer" Foreground="#C0ADC9" FontWeight="SemiBold"/>
+        <Label Content="_Time (seconds)" Target="{Binding ElementName=TimeInput}"
+               Foreground="#C0ADC9" FontWeight="SemiBold"/>
         <TextBox x:Name="TimeInput" 
                  Background="#302638"
                  Foreground="#F5EBDD"
@@ -24,9 +25,10 @@
                  Margin="4,4,10,12"
                  Text="10"
                  GotKeyboardFocus="Input_GotKeyboardFocus"
-                 ToolTip="Enter the timer value for the rule"/>
+                 ToolTip="Enter a whole number of seconds greater than zero"/>
 
-        <Label Content="Action" Foreground="#C0ADC9" FontWeight="SemiBold"/>
+        <Label Content="_Action" Target="{Binding ElementName=ActionInput}"
+               Foreground="#C0ADC9" FontWeight="SemiBold"/>
         <TextBox x:Name="ActionInput" 
                  Background="#302638"
                  Foreground="#F5EBDD"
@@ -40,7 +42,8 @@
                     ToolTip="Enter the action for the rule"
                  />
 
-        <Label Content="Consequence" Foreground="#C0ADC9" FontWeight="SemiBold"/>
+        <Label Content="Co_nsequence" Target="{Binding ElementName=ConsequenceInput}"
+               Foreground="#C0ADC9" FontWeight="SemiBold"/>
         <TextBox x:Name="ConsequenceInput"
                  Background="#302638"
                  Foreground="#F5EBDD"
@@ -53,6 +56,16 @@
                  GotKeyboardFocus="Input_GotKeyboardFocus"
                  ToolTip="Enter the consequence for the rule"
                  />
+        <Label Content="_Intensity (1-10)" Target="{Binding ElementName=IntensityInput}"
+               Foreground="#C0ADC9" FontWeight="SemiBold"/>
+        <ComboBox x:Name="IntensityInput"
+                  Background="#F5EBDD"
+                  Foreground="#211A29"
+                  BorderBrush="#66516F"
+                  Padding="8,6"
+                  Margin="4,4,10,12"
+                  ToolTip="Choose the challenge intensity: 1 = mild, 10 = very intense"/>
+
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
             <Button Content="_Submit" 
                     Click="Submit_Click"

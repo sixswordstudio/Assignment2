@@ -4,8 +4,6 @@
 // This class exists to inherit from the built in class Exception and enable the communication of our custom error messaging back up the chain. 
 
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Assignment3
 {

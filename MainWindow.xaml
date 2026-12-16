@@ -56,6 +56,19 @@
                     ToolTip="Pause or resume the countdown"
                     TabIndex="2"/>
 
+            <!-- These buttons choose a file for the whole challenge queue, not just the first rule. -->
+            <Button Content="_Save"
+                    Click="Save_Click"
+                    Margin="10"
+                    ToolTip="Save the current challenges"
+                    TabIndex="3"/>
+
+            <Button Content="_Load"
+                    Click="Load_Click"
+                    Margin="10"
+                    ToolTip="Load saved challenges"
+                    TabIndex="4"/>
+
         </StackPanel>
         
         <StackPanel Grid.Row="0" Grid.Column="1">

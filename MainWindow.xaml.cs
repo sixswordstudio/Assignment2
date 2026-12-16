@@ -6,6 +6,9 @@
 // "fulfilling a new set of requirements emphasizing use of collec ons (e.g. Lists), inheritance, and excep on handling. This is mostly re-organizing code using new ideas rather than adding a lot of new func onality."
 
 // "Auntie Amy's Deranged House Rules": a Twilight movie-night challenge tracker.
+using Microsoft.Win32;
+using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Threading;
 
@@ -142,6 +145,113 @@ namespace Assignment3
             {
                 timer.Start();
                 PauseButton.Content = "_Pause";
+            }
+        }
+
+        // Save the whole queue, including the time left and whether the timer is paused.
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            SaveFileDialog dialog = new SaveFileDialog
+            {
+                Title = "Save challenges",
+                Filter = "Challenge files (*.json)|*.json|All files (*.*)|*.*",
+                DefaultExt = ".json",
+                AddExtension = true,
+                FileName = "challenges.json"
+            };
+
+            // Cancel means we do not make or replace a file.
+            if (dialog.ShowDialog(this) != true)
+                return;
+
+            try
+            {
+                ChallengeSaveData saved = new ChallengeSaveData
+                {
+                    Version = 1,
+                    CompletedRules = completedRules,
+                    IsPaused = !timer.IsEnabled,
+                    Rules = new List<SavedRule>()
+                };
+
+                // Rule is abstract, so remember which child class each object came from.
+                foreach (Rule rule in rules)
+                {
+                    saved.Rules.Add(new SavedRule
+                    {
+                        Kind = rule is CreateRule ? "custom" : "default",
+                        TimeRemaining = rule.TimeRemaining,
+                        Action = rule.Action,
+                        Consequence = rule.Consequence,
+                        IsDisabled = rule.IsDisabled,
+                        SeverityLevel = (rule as CreateRule)?.SeverityLevel
+                    });
+                }
+
+                // JSON turns the saved data into text that can live in the chosen file.
+                string json = JsonSerializer.Serialize(saved, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(dialog.FileName, json);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                MessageBox.Show(this, ex.Message, "Could not save challenges");
+            }
+        }
+
+        // Put a saved queue back into the app, including custom intensity and completed count.
+        private void Load_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog dialog = new OpenFileDialog
+            {
+                Title = "Load challenges",
+                Filter = "Challenge files (*.json)|*.json|All files (*.*)|*.*",
+                DefaultExt = ".json",
+                CheckFileExists = true
+            };
+
+            if (dialog.ShowDialog(this) != true)
+                return;
+
+            try
+            {
+                string json = File.ReadAllText(dialog.FileName);
+                ChallengeSaveData? saved = JsonSerializer.Deserialize<ChallengeSaveData>(json);
+
+                if (saved == null || saved.Version != 1 || saved.CompletedRules < 0 || saved.Rules == null)
+                    throw new InvalidDataException("This is not a valid challenge save file.");
+
+                // Build a separate list first. A broken file should not erase the current challenges.
+                List<Rule> loadedRules = new List<Rule>();
+                foreach (SavedRule item in saved.Rules)
+                {
+                    if (item == null || item.TimeRemaining <= 0)
+                        throw new InvalidDataException("A saved challenge has invalid time remaining.");
+
+                    Rule rule = item.Kind switch
+                    {
+                        "default" => new DefaultRule(item.TimeRemaining, item.Action, item.Consequence),
+                        "custom" when item.SeverityLevel is int severity =>
+                            new CreateRule(item.TimeRemaining, item.Action, item.Consequence, severity),
+                        _ => throw new InvalidDataException("A saved challenge has an unknown rule type.")
+                    };
+                    rule.IsDisabled = item.IsDisabled;
+                    loadedRules.Add(rule);
+                }
+
+                // The file has passed validation, so now it is safe to replace the visible queue.
+                timer.Stop();
+                rules.Clear();
+                rules.AddRange(loadedRules);
+                completedRules = saved.CompletedRules;
+                RefreshRules();
+                PauseButton.Content = saved.IsPaused ? "Res_ume" : "_Pause";
+                if (!saved.IsPaused)
+                    timer.Start();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or
+                JsonException or InvalidRuleException)
+            {
+                MessageBox.Show(this, ex.Message, "Could not load challenges");
             }
         }
 
